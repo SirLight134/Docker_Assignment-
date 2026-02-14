@@ -1,0 +1,37 @@
+services:
+  # Nginx web server
+  nginx:
+    image: nginx:alpine
+    container_name: my-nginx-container
+    ports:
+      - "80:80"
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+    restart: always
+
+  # PostgreSQL database
+  postgres:
+    image: postgres:15
+    container_name: my-postgres-container
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret123
+      POSTGRES_DB: webapp_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - webapp-network
+    restart: always
+
+networks:
+  webapp-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
